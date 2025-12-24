@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>People</title>
+  <style>
+    :root{
+      --bg: #ffffff;
+      --card: #ffffff;
+      --border: #e9eef5;
+      --text: #111827;
+      --muted: #6b7280;
+      --shadow: 0 10px 30px rgba(17,24,39,.06);
+      --btn: #111827;
+      --btnText: #ffffff;
+      --btnGhost: #f3f4f6;
+    }
+
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text);
+      background: linear-gradient(180deg, #ffffff 0%, #f7fafc 100%);
+    }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 16px 48px;
+    }
+
+    header{
+      display:flex;
+      gap:12px;
+      align-items:baseline;
+      justify-content:space-between;
+      margin-bottom: 18px;
+    }
+
+    h1{
+      font-size: 22px;
+      margin:0;
+      letter-spacing: -0.02em;
+    }
+
+    .sub{
+      margin:0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid{
+      display:grid;
+      gap: 14px;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    @media (min-width: 520px){
+      .grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 860px){
+      .grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      display:flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    /* larger photos */
+    .media{
+      width:100%;
+      aspect-ratio: 4 / 3;
+      background: #f3f6fb;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    .media img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+    }
+
+    .ph{
+      width:100%;
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: #94a3b8;
+      font-size: 14px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      position: relative;
+      overflow:hidden;
+    }
+
+    .ph::before{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: radial-gradient(circle at 30% 20%, rgba(59,130,246,.10), transparent 50%),
+                  radial-gradient(circle at 70% 80%, rgba(16,185,129,.10), transparent 55%),
+                  radial-gradient(circle at 50% 50%, rgba(99,102,241,.08), transparent 50%);
+      transform: rotate(10deg);
+    }
+
+    .ph span{
+      position:relative;
+      z-index:1;
+      padding: 8px 12px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 999px;
+      background: rgba(255,255,255,.6);
+      backdrop-filter: blur(6px);
+    }
+
+    .content{
+      padding: 14px 14px 16px;
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .name{
+      font-size: 16px;
+      font-weight: 650;
+      margin:0;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .meta{
+      margin:0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions{
+      margin-top:auto;
+      display:flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    a.btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-decoration:none;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform .08s ease, filter .15s ease;
+      user-select:none;
+    }
+
+    a.btn:active{ transform: translateY(1px); }
+
+    .primary{
+      background: var(--btn);
+      color: var(--btnText);
+    }
+
+    .ghost{
+      background: var(--btnGhost);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    /* tiny icon */
+    .dot{
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: .7;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>People</h1>
+        <p class="sub">GitHub pages & profiles</p>
+      </div>
+    </header>
+
+    <section id="grid" class="grid" aria-label="People list"></section>
+  </div>
+
+  <script>
+    // Put your list here:
+    const people = [{'name': 'Алина Абдуллова',
+  'gh_page': 'https://aamttt.github.io/lingdata/mywebpage/',
+  'github': ' https://github.com/aamttt',
+  'img': null},
+ {'name': 'Варвара Абрамова',
+  'gh_page': 'https://varyakchau.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/varyakchau',
+  'img': 'https://varyakchau.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Олеся Александрова',
+  'gh_page': 'https://sova2007sova-hue.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/sova2007sova-hue',
+  'img': 'https://sova2007sova-hue.github.io/lingdata/mywebpage/myphoto.JPG'},
+ {'name': 'Ольга Александрова',
+  'gh_page': 'https://Olya-lya7.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/Olya-lya7',
+  'img': 'https://Olya-lya7.github.io/lingdata/mywebpage/my-photo.jpg'},
+ {'name': 'Маша Анисимова',
+  'gh_page': 'https://mary2517.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/mary2517',
+  'img': 'https://mary2517.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Софья Анфимова',
+  'gh_page': 'https://anfimovasd.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/anfimovasd',
+  'img': 'https://anfimovasd.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Таисия Бакгоф',
+  'gh_page': 'https://BakgofTaisia.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/BakgofTaisia',
+  'img': 'https://BakgofTaisia.github.io/lingdata/mywebpage/myphototasya.jpg'},
+ {'name': 'Божена Балтина',
+  'gh_page': 'https://Bozhenab.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/Bozhenab',
+  'img': 'https://Bozhenab.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Роман Булыкин',
+  'gh_page': 'https://aquaursus.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/aquaursus',
+  'img': null},
+ {'name': 'Полина Вишнягова',
+  'gh_page': 'https://pvishnyagova.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/pvishnyagova',
+  'img': 'https://pvishnyagova.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Вероника Вормсбехер',
+  'gh_page': 'https://vvsbk.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/vvsbk',
+  'img': 'https://vvsbk.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Юра Галстян',
+  'gh_page': 'https://ygalstyan.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/ygalstyan',
+  'img': 'https://ygalstyan.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Егор Голубев',
+  'gh_page': 'https://mefonator.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/mefonator',
+  'img': 'https://i.pinimg.com/736x/c7/93/91/c79391052e0057d30f48892a71c6922c.jpg'},
+ {'name': 'Наталья Горбова',
+  'gh_page': 'https://natasha-username.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/natasha-username',
+  'img': 'https://natasha-username.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Евгения Гордеева',
+  'gh_page': 'https://jewgenichka.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/jewgenichka',
+  'img': 'https://jewgenichka.github.io/lingdata/mywebpage/вкуртке.png'},
+ {'name': 'Анна Дещеревская',
+  'gh_page': 'https://Arahabaky.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/Arahabaky',
+  'img': 'https://Arahabaky.github.io/lingdata/mywebpage/Cat.gif'},
+ {'name': 'александра Дозморова',
+  'gh_page': 'https://aidozmorova.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/aidozmorova',
+  'img': 'https://aidozmorova.github.io/lingdata/mywebpage/photo_2025-09-30_21-07-20.jpg'},
+ {'name': 'Алисия Домбровская',
+  'gh_page': 'https://Elireya.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/Elireya',
+  'img': 'https://Elireya.github.io/lingdata/mywebpage/picture1.png'},
+ {'name': 'Дарина Дорофеева',
+  'gh_page': 'https://DorofeevaDarina.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/DorofeevaDarina',
+  'img': 'https://DorofeevaDarina.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Сорокин Егор',
+  'gh_page': 'https://attention2retail.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/attention2retail',
+  'img': 'https://attention2retail.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Кирилл Ежов',
+  'gh_page': 'https://k1rjje.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/k1rjje',
+  'img': 'https://k1rjje.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Марина Иванова',
+  'gh_page': 'https://tml23.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/tml23',
+  'img': 'https://tml23.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Степан Исаев',
+  'gh_page': 'https://stepanisaev.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/stepanisaev',
+  'img': 'https://stepanisaev.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Мария Казанская',
+  'gh_page': 'https://weewoo00.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/weewoo00',
+  'img': 'https://raw.githubusercontent.com/weewoo00/lingdata/refs/heads/gh-pages/mywebpage/IMG_0093.JPG'},
+ {'name': 'Александр Казанцев',
+  'gh_page': 'https://gospodinalexander.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/gospodinalexander',
+  'img': 'https://gospodinalexander.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Арина Калнина',
+  'gh_page': 'https://dfois.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/dfois',
+  'img': null},
+ {'name': 'Диана Кнорре',
+  'gh_page': 'https://dianaknorre.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/dianaknorre',
+  'img': 'https://dianaknorre.github.io/lingdata/mywebpage/Beast_ep08_obj_vanilla04.png'},
+ {'name': 'Владимир Кремнев',
+  'gh_page': 'https://VladimirDecl.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/VladimirDecl',
+  'img': 'https://sun9-77.userapi.com/s/v1/if2/tN1h38Nare_0bMXC_gvc3VV1z1Xgcja-Rllr2CptLnnoLVunTyDIZF1pMNM9ThiAZshNaN7a6O5gC4QOb64jn3nx.jpg?quality=95&as=32x31,48x46,72x69,108x104,160x154,240x231,360x346,480x461,540x519,640x615,720x692,1080x1038,1103x1060&from=bu&u=hsE7tA_K6lMNt48eDnaUmSou3Fo1XGbTVyRxHdPe6aY&cs=1103x0'},
+ {'name': 'Григорий Кузьмин',
+  'gh_page': 'https://gregoryshb.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/gregoryshb',
+  'img': 'https://sun9-59.userapi.com/s/v1/ig2/eXJQD0_MR1u1x8_qRODM5MipobV2N-c5MU_ldatFPgBZ0F_SzIIDSYxgYPcID7dBqZZSCAfBVeifF8yfgMnbqpum.jpg?quality=95&as=32x55,48x82,72x124,108x185,160x274,240x412,360x618,480x824,540x926,640x1098,720x1235,1080x1853,1259x2160&from=bu&u=fWMRtb70BwIS42VGwSon_0G5Z82ZeGv0W0Y_WYPR2WI&cs=640x0'},
+ {'name': 'Дарья Кукшинова',
+  'gh_page': 'https://autopsied.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/autopsied',
+  'img': 'https://autopsied.github.io/lingdata/mywebpage/myphoto1.jpg'},
+ {'name': 'Дарья Кулагина',
+  'gh_page': 'https://lingdata.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/daria17012006/lingdata',
+  'img': null},
+ {'name': 'Даша Лебедева',
+  'gh_page': 'https://darialebedeva826.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/darialebedeva826',
+  'img': null},
+ {'name': 'Ая Леко',
+  'gh_page': 'https://ayaleko.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/ayaleko',
+  'img': 'https://ayaleko.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Варя Лозовых',
+  'gh_page': 'https://t6chyon.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/t6chyon',
+  'img': 'https://t6chyon.github.io/lingdata/mywebpage/это вообще кто.png'},
+ {'name': 'Милана Маирова',
+  'gh_page': 'https://kakule0.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/kakule0',
+  'img': 'https://kakule0.github.io/lingdata/mywebpage/mememe.jpg'},
+ {'name': 'Аня Масленникова',
+  'gh_page': 'https://ezerew.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/ezerew',
+  'img': 'https://ezerew.github.io/lingdata/mywebpage/ja.jpg'},
+ {'name': 'Саша Мастыкина',
+  'gh_page': 'https://lexmess.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/lexmess',
+  'img': 'https://lexmess.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Нина Матюхина',
+  'gh_page': 'https://ninamatyu-dot.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/ninamatyu-dot',
+  'img': 'https://ninamatyu-dot.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Дмитрий Михайловский',
+  'gh_page': 'https://Dmitry-Mikh.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/Dmitry-Mikh',
+  'img': 'https://Dmitry-Mikh.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Екатерина Молчанова',
+  'gh_page': 'https://molcanovaekaterina891-bot.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/molcanovaekaterina891-bot',
+  'img': 'https://molcanovaekaterina891-bot.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Евгения Монастырская',
+  'gh_page': 'https://EvgeniyaMonastyrskaya1.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/EvgeniyaMonastyrskaya1',
+  'img': 'https://EvgeniyaMonastyrskaya1.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Наталья Мосина',
+  'gh_page': 'https://naallam-hse.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/naallam-hse',
+  'img': 'https://naallam-hse.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Виктория Мошкович',
+  'gh_page': 'https://victoriamosh.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/victoriamosh',
+  'img': 'https://victoriamosh.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Михаил Никитин',
+  'gh_page': 'https://NiMixail.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/NiMixail',
+  'img': 'https://NiMixail.github.io/lingdata/mywebpage/thingking_nikitin.jpg'},
+ {'name': 'Аня Николаева',
+  'gh_page': 'https://anna9312323269-arch.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/anna9312323269-arch',
+  'img': 'https://github.com/anna9312323269-arch/lingdata/blob/main/mywebpage/myphoto.jpg.jpg?raw=true'},
+ {'name': 'Ванесса Овсепян',
+  'gh_page': 'https://mariposasuelta.github.io/lingdata/mywebpage/',
+  'github': ' https://github.com/mariposasuelta',
+  'img': 'https://mariposasuelta.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Алёна Островик',
+  'gh_page': 'https://ostrovik.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/ostrovik',
+  'img': 'https://ostrovik.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Татьяна Палова',
+  'gh_page': 'https://TatianaP2006.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/TatianaP2006',
+  'img': 'https://TatianaP2006.github.io/lingdata/mywebpage/photo_2.jpg'},
+ {'name': 'Григорий Парсаданов-гевондян',
+  'gh_page': 'https://vegsrap.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/vegsrap',
+  'img': 'https://vegsrap.github.io/lingdata/mywebpage/photo_2025-09-23 23.23.26.jpg'},
+ {'name': 'Григорий Паршин',
+  'gh_page': 'https://ggg-1919.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/ggg-1919',
+  'img': 'https://ggg-1919.github.io/lingdata/mywebpage/photome.jpg'},
+ {'name': 'Пётр Пенкин',
+  'gh_page': 'https://arnong77.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/arnong77',
+  'img': 'https://arnong77.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Мария Петрякова',
+  'gh_page': 'https://MariaP2007.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/MariaP2007',
+  'img': 'https://MariaP2007.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Дуня Пехота',
+  'gh_page': 'https://dunyaaaaaaaaaa.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/dunyaaaaaaaaaa',
+  'img': 'https://ik.imagekit.io/czh6gsog6/lol_w91TUh6TI?updatedAt=1758224270004.jpg'},
+ {'name': 'Дарья Поварницына',
+  'gh_page': 'https://Darya08020.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/Darya08020',
+  'img': 'https://Darya08020.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Дмитрий Погорелов',
+  'gh_page': 'https://kootleto.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/kootleto',
+  'img': null},
+ {'name': 'Елена Подымова',
+  'gh_page': 'https://podymovalena31-bot.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/podymovalena31-bot',
+  'img': 'https://podymovalena31-bot.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Ульяна Радина',
+  'gh_page': 'https://Arlekino885.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/Arlekino885',
+  'img': 'https://Arlekino885.github.io/lingdata/mywebpage/myphoto2.jpg'},
+ {'name': 'Илья Романов',
+  'gh_page': 'https://empming.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/empming',
+  'img': 'https://empming.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Рания Салихова',
+  'gh_page': 'https://raniiaa11.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/raniiaa11',
+  'img': 'https://raniiaa11.github.io/lingdata/mywebpage/myphoto11.jpg'},
+ {'name': 'Рания Салихова',
+  'gh_page': 'https://raniiaa11.github.io/lingdata/mywebpage/',
+  'github': ' https://github.com/raniiaa11',
+  'img': 'https://raniiaa11.github.io/lingdata/mywebpage/myphoto11.jpg'},
+ {'name': 'Ника Середа',
+  'gh_page': 'https://hnkoleg.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/hnkoleg',
+  'img': 'https://hnkoleg.github.io/lingdata/mywebpage/myphoto.JPG'},
+ {'name': 'Арина Скачкова',
+  'gh_page': 'https://ariwlq.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/ariwlq',
+  'img': 'https://ariwlq.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Вера Стрельчук',
+  'gh_page': 'https://blindlanee.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/blindlanee',
+  'img': 'https://blindlanee.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Ксения Ступак',
+  'gh_page': 'https://buenasnoticias247555-sys.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/buenasnoticias247555-sys',
+  'img': 'https://buenasnoticias247555-sys.github.io/lingdata/mywebpage/images/ava.jpg'},
+ {'name': 'Полина Сушко',
+  'gh_page': 'https://polina-cywko.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/polina-cywko',
+  'img': 'https://polina-cywko.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Аксинья Тамарина',
+  'gh_page': 'https://astamarina.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/astamarina',
+  'img': 'https://astamarina.github.io/lingdata/mywebpage/5359533756052012456(1).jpg'},
+ {'name': 'София Тинякова',
+  'gh_page': 'https://seupheigha.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/seupheigha',
+  'img': 'https://seupheigha.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Степан Тихон',
+  'gh_page': 'https://tistepan66.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/tistepan66',
+  'img': 'https://tistepan66.github.io/lingdata/mywebpage/Myphoto.jpg'},
+ {'name': 'София Токовая',
+  'gh_page': 'https://YionShiro.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/YionShiro',
+  'img': 'https://YionShiro.github.io/lingdata/mywebpage/dog.jpg'},
+ {'name': 'Саша Уварова',
+  'gh_page': 'https://fizzygrapedrink.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/fizzygrapedrink',
+  'img': 'https://fizzygrapedrink.github.io/lingdata/mywebpage/-2147483648_-224188.jpg'},
+ {'name': 'Анастасия Усенко',
+  'gh_page': 'https://NaUsenko.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/NaUsenko',
+  'img': 'https://NaUsenko.github.io/lingdata/mywebpage/myphoto4.jpg'},
+ {'name': 'Софья Федорова',
+  'gh_page': 'https://mockingirl9.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/mockingirl9',
+  'img': 'https://mockingirl9.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Алина Федоровых',
+  'gh_page': 'https://Alya-fed.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/Alya-fed',
+  'img': 'https://Alya-fed.github.io/lingdata/mywebpage/photo_5377526379077304769_x.jpg'},
+ {'name': 'Анфиса Фокина',
+  'gh_page': 'https://annnfi.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/annnfi',
+  'img': 'https://annnfi.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Александра Цыпилёва',
+  'gh_page': 'https://tsypilyovaal.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/tsypilyovaal',
+  'img': 'https://tsypilyovaal.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Софья Чикурина',
+  'gh_page': 'https://sechikurina-creator.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/sechikurina-creator',
+  'img': 'https://sechikurina-creator.github.io/lingdata/mywebpage/myphoto1.jpg'},
+ {'name': 'Валерия Шарапова',
+  'gh_page': 'https://valeriasarapova40-pixel.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/valeriasarapova40-pixel',
+  'img': 'https://valeriasarapova40-pixel.github.io/lingdata/mywebpage/myphoto1.jpg'},
+ {'name': 'Анастасия Шипилова',
+  'gh_page': 'https://shipilovaai.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/shipilovaai',
+  'img': 'https://shipilovaai.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Дмитрий Шишов',
+  'gh_page': 'https://deeshishov-art.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/deeshishov-art',
+  'img': 'https://deeshishov-art.github.io/lingdata/mywebpage/myphoto.jpg'},
+ {'name': 'Мария Юр',
+  'gh_page': 'https://k1lledbydrones.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/k1lledbydrones',
+  'img': 'https://k1lledbydrones.github.io/lingdata/mywebpage/cestmoi.jpg'},
+ {'name': 'Рэн Ямадзаки',
+  'gh_page': 'https://RenYama456.github.io/lingdata/mywebpage/',
+  'github': 'https://github.com/RenYama456',
+  'img': 'https://RenYama456.github.io/lingdata/mywebpage/IMG_0806.JPG'}];
+
+    const clean = (s) => (typeof s === "string" ? s.trim() : "");
+    const isUrl = (s) => /^https?:\/\/\S+$/i.test(clean(s));
+
+    function cardHTML(p){
+      const name = p.name ?? "Unnamed";
+      const gh = isUrl(p.github) ? clean(p.github) : "";
+      const page = isUrl(p.gh_page) ? clean(p.gh_page) : "";
+      const img = isUrl(p.img) ? clean(p.img) : "";
+
+      // RULES:
+      // - show GH page button ONLY if img exists AND gh_page exists
+      // - if img does not exist: no gh_page link at all
+      // - if gh_page missing: use github as main link, and don't duplicate buttons
+      const showPageBtn = Boolean(img && page);
+      const showGithubBtn = Boolean(gh);
+
+      const media = img
+        ? `<div class="media"><img src="${img}" alt="Photo of ${escapeHtml(name)}" loading="lazy" referrerpolicy="no-referrer" /></div>`
+        : `<div class="media"><div class="ph"><span>No photo</span></div></div>`;
+
+      const actions = `
+        <div class="actions">
+          ${showPageBtn ? `<a class="btn primary" href="${page}" target="_blank" rel="noopener"><span class="dot"></span>Open page</a>` : ""}
+          ${showGithubBtn ? `<a class="btn ${showPageBtn ? "ghost" : "primary"}" href="${gh}" target="_blank" rel="noopener"><span class="dot"></span>GitHub</a>` : ""}
+        </div>
+      `;
+
+      return `
+        <article class="card">
+          ${media}
+          <div class="content">
+            <h2 class="name">${escapeHtml(name)}</h2>
+            <p class="meta">${img ? "Photo available" : "Photo missing"}</p>
+            ${actions}
+          </div>
+        </article>
+      `;
+    }
+
+    function escapeHtml(str){
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    const grid = document.getElementById("grid");
+    grid.innerHTML = people.map(cardHTML).join("");
+  </script>
+</body>
+</html>
